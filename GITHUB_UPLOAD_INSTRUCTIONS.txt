@@ -1,0 +1,43 @@
+# تعليمات رفع المشروع إلى GitHub
+
+## الطريقة الأولى: باستخدام SSH
+
+1. أنشئ مفتاح SSH (إذا لم يكن لديك واحد):
+   ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+
+2. شغّل وكيل SSH وأضف المفتاح:
+   eval "$(ssh-agent -s)"
+   ssh-add ~/.ssh/id_rsa
+
+3. انسخ المفتاح العام:
+   cat ~/.ssh/id_rsa.pub
+
+4. أضف المفتاح إلى حساب GitHub الخاص بك:
+   - انتقل إلى: Settings > SSH and GPG keys > New SSH key
+   - الصق المفتاح الذي نسخته
+
+5. أنشئ مستودع جديد على GitHub:
+   - انتقل إلى: https://github.com/new
+   - اسم المستودع: teeth-model-viewer
+   - لا تقم بتهيئة ملف README
+
+6. ربط المستودع المحلي والرفع:
+   cd /home/cu/btt/teeth
+   git remote add origin git@github.com:اسم_المستخدم_الخاص_بك/teeth-model-viewer.git
+   git branch -M main
+   git push -u origin main
+
+## الطريقة الثانية: باستخدام HTTPS
+
+1. أنشئ مستودع جديد على GitHub:
+   - انتقل إلى: https://github.com/new
+   - اسم المستودع: teeth-model-viewer
+   - لا تقم بتهيئة ملف README
+
+2. ربط المستودع المحلي والرفع:
+   cd /home/cu/btt/teeth
+   git remote add origin https://github.com/اسم_المستخدم_الخاص_بك/teeth-model-viewer.git
+   git branch -M main
+   git push -u origin main
+
+ملاحظة: عند استخدام HTTPS، سيُطلب منك إدخال اسم المستخدم ورمز الوصول الشخصي (Personal Access Token).
